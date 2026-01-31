@@ -1,0 +1,74 @@
+/* ...existing code... */
+:root{
+  --bg:#fff;
+  --fg:#111;
+}
+*{box-sizing:border-box}
+body{
+  font-family:Segoe UI, Roboto, Arial, sans-serif;
+  background:var(--bg);
+  color:var(--fg);
+  padding:24px;
+}
+main{max-width:1100px;margin:0 auto}
+h1{margin-bottom:8px}
+button{padding:8px 12px;margin-bottom:12px}
+#loader.hidden{display:none}
+
+table{width:100%;border-collapse:collapse;table-layout:fixed}
+thead th{background:#222;color:#fff;padding:8px;text-align:left}
+tbody td{padding:8px;vertical-align:middle;border:1px solid #ddd}
+
+/* alternating rows: one black, one white */
+tbody tr:nth-child(odd){background:#000;color:#fff}
+tbody tr:nth-child(even){background:#fff;color:#000}
+
+/* ensure images show fully and fit into cell while preserving aspect */
+.product-img{
+  display:block;
+  width:120px;
+  height:120px;
+  object-fit:contain; /* show whole image */
+  background:#fff;
+  border-radius:6px;
+}
+
+/* responsive tweaks */
+@media (max-width:700px){
+  .product-img{width:72px;height:72px}
+  thead th:nth-child(5),tbody td:nth-child(5){display:none}
+}
+
+/* controls layout */
+.controls {
+  display:flex;
+  gap:8px;
+  align-items:center;
+  flex-wrap:wrap;
+  margin-bottom:12px;
+}
+.controls input[type="text"]{
+  padding:6px 8px;
+  min-width:220px;
+  border:1px solid #ccc;
+  border-radius:4px;
+}
+
+/* sort buttons style */
+.sort-btn{
+  padding:6px 10px;
+  border:1px solid #ccc;
+  background:linear-gradient(#fff,#f6f6f6);
+  border-radius:4px;
+  cursor:pointer;
+}
+.sort-btn[data-dir="1"]{ box-shadow:0 0 0 2px rgba(0,128,0,0.08) inset; }
+.sort-btn[data-dir="-1"]{ box-shadow:0 0 0 2px rgba(255,0,0,0.05) inset; }
+
+/* pagination */
+.pagination{margin-top:12px;display:flex;gap:8px;align-items:center}
+.pagination button{padding:6px 10px}
+
+/* loader */
+#loader{font-size:13px;color:#666}
+/*

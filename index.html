@@ -1,0 +1,58 @@
+<!-- ...existing code... -->
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8" />
+  <title>Product Dashboard</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main>
+    <h1>Dashboard</h1>
+
+    <div class="controls">
+      <button id="loadBtn">Tải sản phẩm</button>
+
+      <label class="control-group">
+        <input id="search" type="text" placeholder="Tìm theo title..." />
+      </label>
+
+      <label for="pageSize">Hiển thị:</label>
+      <select id="pageSize" aria-label="Số mục mỗi trang">
+        <option value="5">5</option>
+        <option value="10" selected>10</option>
+        <option value="20">20</option>
+      </select>
+
+      <button id="sortPriceBtn" class="sort-btn" data-dir="0" title="Click để đổi: tăng -> giảm -> tắt">Sắp xếp giá</button>
+      <button id="sortNameBtn" class="sort-btn" data-dir="0" title="Click để đổi: tăng -> giảm -> tắt">Sắp xếp tên</button>
+
+      <span id="loader" class="hidden">Đang tải...</span>
+    </div>
+
+    <table id="productsTable" aria-describedby="products">
+      <thead>
+        <tr>
+          <th style="width:5%">ID</th>
+          <th style="width:15%">Ảnh</th>
+          <th style="width:45%">Tên</th>
+          <th style="width:15%">Giá</th>
+          <th style="width:20%">Danh mục</th>
+        </tr>
+      </thead>
+      <tbody>
+        <!-- rows injected here -->
+      </tbody>
+    </table>
+
+    <div class="pagination" aria-label="Pagination controls">
+      <button id="prevBtn" disabled>Prev</button>
+      <span id="pageInfo">Page 0 / 0</span>
+      <button id="nextBtn" disabled>Next</button>
+    </div>
+  </main>
+
+  <script src="dashboard.js"></script>
+</body>
+</html>
+<!-- ...existing code... -->
